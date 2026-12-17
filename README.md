@@ -34,15 +34,15 @@ Not built yet (Phase 2/3 in the sheet): receiving supplier invoices (R21), bulk 
    ```
    The script is safe to run again.
 
-### 2. Cloudflare Pages
-1. Push this repo to GitHub, then in Cloudflare: Workers & Pages → Create → Pages → Connect to Git.
-2. Build settings: framework **None**, build command **empty**, output directory **`public`**.
-3. Settings → Variables and Secrets (Production), add as **secrets**:
-   - `DATABASE_URL` – the Neon string
-   - `ADMIN_SECRET` – a long random string (admin panel)
-   - `ASP_WEBHOOK_SECRET` – a long random string (ASP callbacks to `POST /api/webhooks/asp`, header `x-webhook-secret`)
+### 2. Cloudflare (Workers with static assets)
+1. Push this repo to GitHub, then in Cloudflare: Workers & Pages → Create → Import a repository.
+2. Build command **empty**, deploy command **`npx wrangler deploy`** (the default). `wrangler.toml` already points to `src/worker.js` and the `public` folder.
+3. Settings → Variables and Secrets, add as **secrets**:
+   - `DATABASE_URL` - the Neon string
+   - `ADMIN_SECRET` - a long random string (admin panel)
+   - `ASP_WEBHOOK_SECRET` - a long random string (ASP callbacks to `POST /api/webhooks/asp`, header `x-webhook-secret`)
    - later, for a real ASP: `ASP_API_URL`, `ASP_API_KEY`
-4. Deploy. Open the site → **Create an account** (this creates the first company and its admin).
+4. Open the `*.workers.dev` address, press **Create an account** (this creates the first company and its admin).
 
 Or deploy from the PC: `npm run deploy`.
 
@@ -50,7 +50,7 @@ Or deploy from the PC: `npm run deploy`.
 ```powershell
 npm run dev:local
 ```
-Opens http://localhost:8788 with an in-memory database (data is lost on stop). With a Neon string in `.dev.vars` (copy `.dev.vars.example`), `npm run dev` runs the real Cloudflare setup locally.
+Opens http://localhost:8788 with an in-memory database (data is lost on stop). With a Neon string in `.dev.vars` (copy `.dev.vars.example`), `npm run dev` runs the real Cloudflare Worker locally.
 
 ### Tests
 ```powershell
@@ -76,8 +76,8 @@ When an ASP is signed: get its API documents, adapt `http` in `functions/_lib/as
 ## Layout
 
 ```
-public/            static site (index.html, app.js, styles.css) – served by Pages
-functions/api/     Pages Function entry ([[path]].js)
+public/            static site (index.html, app.js, styles.css) – served as Worker static assets
+src/worker.js      Worker entry: /api/* to the API, the rest from public/
 functions/_lib/    API: app (router), core, routes_*, calc, validate, pint, asp
 db/schema.sql      database schema
 scripts/           migrate.mjs (Neon), dev-local.mjs (in-memory)
@@ -88,7 +88,7 @@ tests/             unit and API tests
 
 1. neon.com par project banao, **pooled** connection string copy karo.
 2. PowerShell mein `$env:DATABASE_URL="..."` set karo aur `npm run migrate` chalao (tables ban jayenge).
-3. Repo GitHub par push karo. Cloudflare Pages mein connect karo: build command khali, output directory `public`.
-4. Pages ki settings mein secrets daalo: `DATABASE_URL`, `ADMIN_SECRET`, `ASP_WEBHOOK_SECRET`.
+3. Repo GitHub par push karo. Cloudflare mein import karo: build command khali, deploy command `npx wrangler deploy`.
+4. Worker ki Settings > Variables and Secrets mein secrets daalo: `DATABASE_URL`, `ADMIN_SECRET`, `ASP_WEBHOOK_SECRET`.
 5. Site kholo, "Create an account" se pehli company banao. Settings mein TRN, TIN, trade licence aur address bharo.
 6. Abhi ASP select nahi hua, isliye app **Simulation** mode mein hai: XML ban kar check hota hai, lekin kahin bheja nahi jata. Asli ASP milne par `asp.js` adapter us ke API documents ke mutabiq set karna hai.
