@@ -60,3 +60,7 @@ pre.xml{background:#0c1f2c;color:#d6e6f0;padding:14px;border-radius:8px;overflow
 .hint{font-size:.78rem;color:var(--mute);margin-top:3px}
 .empty{text-align:center;color:var(--mute);padding:28px}
 @media(max-width:860px){.shell{grid-template-columns:1fr}.side{position:static;height:auto;display:flex;flex-wrap:wrap;gap:4px;padding:10px}.side .sec,.brand{display:none}.side a{margin:0}.content{padding:14px 12px 50px}}
+.pw{position:relative}.pw input{padding-right:70px}
+.pw .pwt{position:absolute;right:6px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--brand);padding:4px 8px;font-size:.85rem}
+.pw .pwt:hover{background:var(--brand-l)}
+.credit{text-align:center;color:var(--mute);font-size:.82rem;margin-top:18px}

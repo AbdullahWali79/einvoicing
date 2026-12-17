@@ -119,11 +119,14 @@ function authPage(mode) {
     <h2>${reg ? 'Create your company account' : 'Log in'}</h2><form id="af">
     ${reg ? `<div class="f"><label>Company name *</label><input name="company_name" required></div><div class="f"><label>Your name *</label><input name="name" required></div>` : ''}
     <div class="f"><label>Email *</label><input name="email" type="email" required autocomplete="username"></div>
-    <div class="f"><label>Password * ${reg ? '(at least 10 characters)' : ''}</label><input name="password" type="password" required autocomplete="${reg ? 'new-password' : 'current-password'}"></div>
+    <div class="f"><label>Password * ${reg ? '(at least 10 characters)' : ''}</label><div class="pw"><input name="password" type="password" required autocomplete="${reg ? 'new-password' : 'current-password'}"><button type="button" class="pwt" aria-label="Show password">Show</button></div></div>
     ${reg ? `<div class="fg"><div class="f"><label>VAT TRN (15 digits)</label><input name="trn" maxlength="15" inputmode="numeric"></div><div class="f"><label>TIN (10 digits)</label><input name="tin" maxlength="10" inputmode="numeric"></div></div><div class="hint">You can add or change these later in Settings.</div>` : ''}
     <div class="msg bad" hidden></div><button class="pri" style="width:100%;justify-content:center;margin-top:10px">${reg ? 'Create account' : 'Log in'}</button></form>
-    <p class="small muted" style="margin-top:14px">${reg ? 'Already have an account? <a href="#/login">Log in</a>' : 'New company? <a href="#/register">Create an account</a>'}</p></div></div>`;
+    <p class="small muted" style="margin-top:14px">${reg ? 'Already have an account? <a href="#/login">Log in</a>' : 'New company? <a href="#/register">Create an account</a>'}</p></div>
+    <div class="credit">Developed by <a href="https://weconnectinnovativesolutions.com/" target="_blank" rel="noopener">We Connect Innovative Solutions</a> and <b>CleverEdge</b></div></div>`;
   const f = document.getElementById('af'), err = f.querySelector('.msg');
+  const pwt = f.querySelector('.pwt'), pwi = f.elements.password;
+  pwt.onclick = () => { const show = pwi.type === 'password'; pwi.type = show ? 'text' : 'password'; pwt.textContent = show ? 'Hide' : 'Show'; pwt.setAttribute('aria-label', show ? 'Hide password' : 'Show password'); };
   f.onsubmit = async (ev) => {
     ev.preventDefault(); const b = Object.fromEntries(new FormData(f)); err.hidden = true;
     try { await api('POST', reg ? '/auth/register' : '/auth/login', b); S.me = null; go('#/dashboard'); }
