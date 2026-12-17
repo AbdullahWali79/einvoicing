@@ -1,0 +1,6 @@
+name = "einvoicing"
+compatibility_date = "2024-11-01"
+pages_build_output_dir = "public"
+# Secrets are NOT stored here. Set them in Cloudflare Pages > Settings > Variables and Secrets:
+#   DATABASE_URL (Neon pooled connection string), ADMIN_SECRET, ASP_WEBHOOK_SECRET
+#   later, for a real ASP: ASP_API_URL, ASP_API_KEY

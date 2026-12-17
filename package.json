@@ -1,0 +1,21 @@
+{
+  "name": "einvoicing",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "UAE e-invoicing (PINT AE) software for Clever Edge - Cloudflare Pages + Neon Postgres",
+  "scripts": {
+    "dev": "wrangler pages dev public --compatibility-date=2024-11-01",
+    "migrate": "node scripts/migrate.mjs",
+    "dev:local": "node scripts/dev-local.mjs",
+    "test": "node --test tests/*.test.js",
+    "deploy": "wrangler pages deploy public --project-name=einvoicing"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.0.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0",
+    "wrangler": "^4.0.0"
+  }
+}

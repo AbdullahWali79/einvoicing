@@ -1,0 +1,4 @@
+# Copy to .dev.vars for `npm run dev` (wrangler). Never commit .dev.vars.
+DATABASE_URL=postgresql://USER:PASSWORD@ep-xxxx-pooler.REGION.aws.neon.tech/neondb?sslmode=require
+ADMIN_SECRET=change-me-to-a-long-random-string
+ASP_WEBHOOK_SECRET=change-me-too
