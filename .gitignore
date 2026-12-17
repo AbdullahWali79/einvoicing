@@ -3,3 +3,6 @@ node_modules/
 .wrangler/
 .env
 *.log
+.neon
+.env.local
+.admin-secrets.local
